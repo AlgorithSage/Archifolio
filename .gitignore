@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+.DS_Store
+Profile.pdf
+
+# >>> Added by AI Coworker: never commit these
+/AI_COWORKER/
+/shared_memory/
+/.reference-captures/
+/CLAUDE.local.md
+/AGENTS.md
+/.claude/skills/asset-manager/
+/.claude/skills/motion-expert/
+/.claude/skills/project-structure-architect/
+/.claude/skills/rapid-randomizer/
+/.claude/skills/reasoning-about-layout/
+/.claude/skills/reference-blender/
+/.claude/skills/visual-design-system/
+# <<< AI Coworker

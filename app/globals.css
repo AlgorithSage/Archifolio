@@ -1,0 +1,99 @@
+@import "tailwindcss" source("../");
+@source not "../AI_COWORKER";
+@source not "../shared_memory";
+@import "lenis/dist/lenis.css";
+
+@theme inline {
+  --color-page: var(--page); --color-surface: var(--surface); --color-ink: var(--ink); --color-mute: var(--mute);
+  --color-line: var(--line); --color-edge: var(--edge); --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --color-signal: var(--signal);
+  --font-display: var(--font-display-src), system-ui, sans-serif;
+  --font-sans: var(--font-body-src), system-ui, sans-serif;
+  --font-mono: var(--font-mono-src), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --page: #fbfaf5; --surface: #ffffff; --ink: #181714; --mute: #57534a; --line: #d8d3c4; --edge: #181714;
+  --accent: #ffd60a; --on-accent: #181714; --signal: #c81e1e;
+  --lens: #181714; --lens-text: #ffd60a;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .32 0 0 0 1.1 -.25'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #171614; --surface: #211f1c; --ink: #f6f3e7; --mute: #bdb7a8; --line: #3a3731; --edge: #8a8475; --signal: #ff7a6b;
+  --lens: #ffd60a; --lens-text: #181714;
+}
+
+/* Full-color sections. They redefine the tokens, so everything inside adapts. */
+.band-ink { --page: #181714; --surface: #24221e; --ink: #f6f3e7; --mute: #bdb7a8; --line: #3f3b34; --edge: #8a8475; --signal: #ff7a6b; }
+:root[data-theme="dark"] .band-ink { --page: #24221e; --surface: #2e2b26; }
+.band-yellow { --page: #ffd60a; --surface: #ffe04a; --ink: #181714; --mute: #453b08; --line: #b89a00; --edge: #181714; --accent: #181714; --on-accent: #ffd60a; --signal: #8f1010; }
+.band-page { --accent: #ffd60a; }
+.band-ink, .band-yellow, .band-page { background: var(--page); color: var(--ink); }
+
+@layer base {
+  *, *::before, *::after { border-radius: 0 !important; }
+  html { scroll-padding-top: 6rem; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  ::selection { background: #ffd60a; color: #181714; }
+  button, summary { cursor: pointer; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+  .band { padding-block: 4rem; }
+  .label { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mute); }
+  .box { background: var(--surface); border: 2px solid var(--edge); }
+  .h-poster { font-size: clamp(2.25rem, 7vw, 6rem); line-height: 0.95; letter-spacing: -0.045em; }
+  .link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--ink); font-weight: 600; }
+  .link:hover { background: var(--accent); color: var(--on-accent); }
+
+  .btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.5rem 1.5rem; border: 2px solid var(--edge); font-weight: 600; overflow: hidden; transition: color 180ms ease-out; color: var(--ink); background: transparent; }
+  .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 180ms ease-out; }
+  .btn:hover, .btn:focus-visible { color: var(--on-accent); }
+  .btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary::before { background: var(--on-accent); }
+  .btn-primary:hover, .btn-primary:focus-visible { color: var(--accent); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+  .btn[aria-pressed="true"]::before { display: none; }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+
+  .slot { background-color: var(--accent); background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgb(24 23 20 / 0.12) 14px 16px); }
+  .band-yellow .slot { background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgb(255 214 10 / 0.2) 14px 16px); }
+  .field { width: 100%; min-height: 3rem; padding: 0.75rem 1rem; background: var(--surface); color: var(--ink); border: 2px solid var(--edge); font-size: 1rem; }
+  .field[aria-invalid="true"] { border-color: var(--signal); }
+}
+
+@media (min-width: 48rem) { .wrap { padding-inline: 2rem; } .band { padding-block: 6rem; } }
+@media (min-width: 64rem) { .band { padding-block: 8rem; } }
+
+.grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: var(--grain); opacity: 0.16; }
+
+/* Two project cards stack on top of each other while you scroll */
+@media (min-width: 64rem) and (min-height: 44rem) {
+  .stack > * { position: sticky; top: calc(6rem + var(--i) * 1rem); }
+}
+
+/* Scroll-driven animation. Browsers without support simply show the finished state. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wipe { position: relative; display: inline-block; }
+    .wipe::after { content: ""; position: absolute; inset: -0.04em -0.08em; background: var(--accent); transform: scaleX(0); transform-origin: right; animation: wipe linear both; animation-timeline: view(); animation-range: entry 30% cover 34%; }
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .drift { animation: drift linear both; animation-timeline: view(); }
+    .slide-x { animation: slide-x linear both; animation-timeline: view(); }
+    .fill { view-timeline: --fill block; }
+    .fill > span { animation: fill linear both; animation-timeline: --fill; animation-range: cover calc(18% + var(--i) * 2.4%) cover calc(24% + var(--i) * 2.4%); }
+    .hero-drift { animation: hero-drift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  }
+}
+@keyframes wipe { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes rise { from { transform: translateY(4rem); } to { transform: none; } }
+@keyframes drift { from { transform: translateY(calc(var(--drift, 4rem) * 1)); } to { transform: translateY(calc(var(--drift, 4rem) * -1)); } }
+@keyframes slide-x { from { transform: translateX(8%); } to { transform: translateX(-30%); } }
+@keyframes hero-drift { to { transform: translateY(var(--drift, 4rem)); } }
+@keyframes fill { from { color: color-mix(in srgb, var(--ink) 40%, var(--page)); } to { color: var(--ink); } }
